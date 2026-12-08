@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상담 신청 🌷 선생님과 이야기해요</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff6ec;
+    --card: #fffdf9;
+    --ink: #4a3b33;
+    --soft: #8a776b;
+    --line: #f0dfcf;
+    --accent: #f08a5d;
+    --accent-dark: #d96f42;
+    --accent-bg: #ffeee3;
+    --focus: #ffcf99;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh;
+    font-family: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 6%, #ffe3cc 0 120px, transparent 121px),
+      radial-gradient(circle at 94% 20%, #fde7f0 0 90px, transparent 91px),
+      radial-gradient(circle at 86% 96%, #e6f4ea 0 140px, transparent 141px),
+      var(--bg);
+    padding: 24px 16px 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  header { text-align: center; margin: 8px 0 20px; }
+  header .icon { font-size: 52px; display: inline-block; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg); } }
+  h1 { font-family: "Jua", sans-serif; font-weight: 400; font-size: clamp(28px, 6vw, 36px); margin: 6px 0; }
+  header p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.6; }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+    padding: 22px 20px; margin-bottom: 16px; box-shadow: 0 6px 0 #f3e2d2;
+  }
+  .step {
+    font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; margin: 0 0 14px;
+    display: flex; align-items: center; gap: 8px; border: 0; padding: 0;
+  }
+  .step .n {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: inline-grid; place-items: center; font-size: 17px; flex: none;
+  }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .who .name { grid-column: 1 / -1; }
+  label.field { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--soft); }
+  select, input[type="text"], input[type="date"], textarea {
+    font: inherit; font-size: 18px; color: var(--ink);
+    background: #fff; border: 2px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; min-height: 52px; width: 100%;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%238a776b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 34px;
+  }
+  select:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus);
+  }
+  .hint { font-size: 14px; color: var(--soft); margin: 8px 2px 0; }
+
+  .periods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
+  .period input { position: absolute; opacity: 0; pointer-events: none; }
+  .period span {
+    display: grid; place-items: center; min-height: 56px; border-radius: 14px;
+    border: 2px solid var(--line); background: #fff; cursor: pointer; font-size: 17px; user-select: none;
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .period span:hover { transform: translateY(-2px); }
+  .period input:focus-visible + span { box-shadow: 0 0 0 4px var(--focus); }
+  .period input:checked + span {
+    border-color: var(--accent); background: var(--accent-bg); font-weight: 700;
+    box-shadow: 0 4px 0 var(--accent);
+  }
+  .sub { font-size: 15px; color: var(--soft); margin: 0 0 8px; }
+
+  textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+  .count { text-align: right; font-size: 14px; color: var(--soft); margin-top: 6px; }
+
+  .send {
+    width: 100%; min-height: 60px; border: 0; border-radius: 18px;
+    background: var(--accent); color: #fff; font-family: "Jua", sans-serif; font-size: 22px;
+    cursor: pointer; box-shadow: 0 6px 0 var(--accent-dark); transition: transform .1s, box-shadow .1s;
+  }
+  .send:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--accent-dark); }
+  .send:disabled { opacity: .6; cursor: wait; }
+  .send:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+
+  .msg { min-height: 24px; text-align: center; margin: 12px 0 0; font-size: 16px; }
+  .msg.err { color: #c2410c; }
+  .notice { font-size: 14px; color: var(--soft); text-align: center; margin-top: 16px; line-height: 1.6; }
+
+  .done { text-align: center; padding: 34px 20px; }
+  .done .big { font-size: 72px; }
+  .done h2 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 28px; margin: 8px 0; }
+  .done p { font-size: 18px; line-height: 1.7; margin: 0 0 22px; color: var(--soft); }
+  .done .send { max-width: 280px; }
+
+  .sr { position: absolute; left: -9999px; }
+
+  @media (max-width: 420px) {
+    .who { grid-template-columns: 1fr 1fr; }
+    .who .num { grid-column: 1 / -1; }
+    .periods { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="icon" aria-hidden="true">🌷</span>
+    <h1>선생님과 이야기해요</h1>
+    <p>고민이 있거나 이야기하고 싶은 게 있다면<br>편하게 상담을 신청해 주세요 💛</p>
+  </header>
+
+  <form id="form" novalidate>
+    <section class="card" aria-labelledby="s1">
+      <h2 class="step" id="s1"><span class="n">1</span>나는 누구일까요?</h2>
+      <div class="who">
+        <label class="field">학년<select name="grade" required></select></label>
+        <label class="field">반<select name="cls" required></select></label>
+        <label class="field num">번호<select name="num" required></select></label>
+        <label class="field name">이름
+          <input type="text" name="name" maxlength="20" autocomplete="off" placeholder="이름을 적어 주세요" required>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <fieldset>
+        <legend class="step"><span class="n">2</span>언제 만나면 좋을까요?</legend>
+        <label class="field">희망 날짜
+          <input type="date" name="date" required>
+        </label>
+        <p class="hint" id="dateHint">오늘 이후 날짜를 골라 주세요.</p>
+        <div class="periods" id="periods" role="radiogroup" aria-label="희망 교시"></div>
+      </fieldset>
+    </section>
+
+    <section class="card" aria-labelledby="s3">
+      <h2 class="step" id="s3"><span class="n">3</span>어떤 이야기를 나누고 싶나요?</h2>
+      <label class="sr" for="content">상담 희망 내용</label>
+      <textarea id="content" name="content" maxlength="500" placeholder="짧게 적어도 괜찮아요. 예) 진로 선택이 고민돼요. / 친구 관계 때문에 이야기하고 싶어요." required></textarea>
+      <div class="count"><span id="count">0</span> / 500</div>
+    </section>
+
+    <button class="send" type="submit" id="send">상담 신청하기 🌷</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="big">💌</div>
+    <h2>상담 신청이 전달됐어요!</h2>
+    <p id="doneText"></p>
+    <button class="send" type="button" id="again">처음으로</button>
+  </section>
+
+  <p class="notice">신청 내용은 선생님만 볼 수 있어요.<br>급하게 도움이 필요하면 바로 선생님을 찾아와 주세요.</p>
+</main>
+
+<script>
+  // ▼ Apps Script 웹 앱 배포 후 받은 URL(…/exec)을 붙여 넣으세요.
+  const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL";
+
+  const f = document.getElementById('form');
+  const el = f.elements;
+  const fill = (sel, n, unit) => {
+    sel.add(new Option('선택', ''));
+    for (let i = 1; i <= n; i++) sel.add(new Option(i + unit, i));
+  };
+  fill(el.grade, 3, '학년');
+  fill(el.cls, 7, '반');
+  fill(el.num, 32, '번');
+
+  const p = document.getElementById('periods');
+  p.innerHTML = '<p class="sub" style="grid-column:1/-1">희망 시간</p>' +
+    Array.from({ length: 9 }, (_, i) =>
+      `<label class="period"><input type="radio" name="period" value="${i + 1}" required><span>${i + 1}교시</span></label>`).join('');
+
+  // 한국 시간 기준 오늘(yyyy-mm-dd)
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  el.date.min = today;
+
+  const fmt = s => {
+    const d = new Date(s + 'T00:00:00');
+    return `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})`;
+  };
+
+  const count = document.getElementById('count');
+  el.content.addEventListener('input', () => count.textContent = el.content.value.length);
+
+  const msg = document.getElementById('msg');
+  const send = document.getElementById('send');
+  const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = {
+      grade: el.grade.value, cls: el.cls.value, num: el.num.value, name: el.name.value.trim(),
+      date: el.date.value, period: el.period.value, content: el.content.value.trim(),
+    };
+    if (!d.grade || !d.cls || !d.num) return say('학년, 반, 번호를 모두 골라 주세요 🙂', true);
+    if (!d.name) { el.name.focus(); return say('이름을 적어 주세요 🙂', true); }
+    if (!d.date) { el.date.focus(); return say('희망 날짜를 골라 주세요 🙂', true); }
+    if (d.date < today) { el.date.focus(); return say('오늘 이후 날짜를 골라 주세요 🙂', true); }
+    if (!d.period) return say('희망 시간(교시)을 골라 주세요 🙂', true);
+    if (!d.content) { el.content.focus(); return say('상담하고 싶은 내용을 짧게라도 적어 주세요 🙂', true); }
+    if (SCRIPT_URL.startsWith('PASTE')) return say('아직 선생님이 전송 주소를 설정하지 않았어요.', true);
+
+    send.disabled = true; say('신청서를 보내는 중이에요…');
+    try {
+      // text/plain 으로 보내야 CORS 사전 요청 없이 Apps Script로 전달됩니다.
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(d), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+      const out = await res.json();
+      if (!out.ok) { send.disabled = false; return say(out.error || '전송에 실패했어요.', true); }
+      document.getElementById('doneText').textContent =
+        `${d.name} 학생, ${fmt(d.date)} ${d.period}교시로 신청했어요. 선생님이 확인하고 알려 줄게요.`;
+      f.hidden = true; document.getElementById('done').hidden = false;
+      say('');
+    } catch (err) {
+      say('전송에 실패했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', true);
+    } finally {
+      send.disabled = false;
+    }
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    f.reset(); count.textContent = '0';
+    document.getElementById('done').hidden = true; f.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
